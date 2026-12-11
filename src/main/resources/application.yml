@@ -10,7 +10,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/habittracker_db}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:postgres}
+    password: ${DB_PASSWORD:omiomiomi}
     driver-class-name: org.postgresql.Driver
   sql:
     init:
@@ -30,5 +30,5 @@ app:
     name: ${ROOT_NAME:Administrator}
   openai:
     api-key: ${OPENAI_API_KEY:}
-    base-url: ${OPENAI_BASE_URL:https://delcom.org/api/v1
-    model: ${OPENAI_MODEL:deepseek-v4-flash
+    base-url: ${OPENAI_BASE_URL:https://delcom.org/api/v1}
+    model: ${OPENAI_MODEL:deepseek-v4-flash}
