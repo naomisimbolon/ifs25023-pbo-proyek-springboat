@@ -19,7 +19,7 @@ pipeline {
     stages {
 
         // ============================================================
-        // CHECKOUT
+        // 1. CHECKOUT
         // ============================================================
         stage('Checkout') {
             agent {
@@ -35,7 +35,7 @@ pipeline {
         }
 
         // ============================================================
-        // BUILD & TEST (Maven + Jacoco 100%)
+        // 2. BUILD & TEST (Maven + Jacoco 100%)
         // ============================================================
         stage('Build & Test') {
             agent {
@@ -88,7 +88,7 @@ pipeline {
         }
 
         // ============================================================
-        // TRIVY SECURITY SCAN
+        // 3. TRIVY SECURITY SCAN
         // ============================================================
         stage('Trivy Security Scan') {
             agent {
@@ -168,7 +168,7 @@ pipeline {
         }
 
         // ============================================================
-        // SONARQUBE ANALYSIS
+        // 4. SONARQUBE ANALYSIS
         // ============================================================
         stage('SonarQube Analysis') {
             agent {
@@ -198,7 +198,7 @@ pipeline {
         }
 
         // ============================================================
-        // QUALITY GATE
+        // 5. QUALITY GATE
         // ============================================================
         stage('Quality Gate') {
             steps {
@@ -209,7 +209,7 @@ pipeline {
         }
 
         // ============================================================
-        // PACKAGE APPLICATION (Spring Boot JAR)
+        // 6. PACKAGE APPLICATION (Spring Boot JAR)
         // ============================================================
         stage('Package Application') {
             agent {
@@ -260,7 +260,7 @@ pipeline {
         }
 
         // ============================================================
-        // PUBLISH APPLICATION
+        // 7. PUBLISH APPLICATION
         // ============================================================
         stage('Publish Application') {
 
@@ -340,7 +340,7 @@ pipeline {
         }
 
         // ============================================================
-        // DEPLOY APPLICATION
+        // 8. DEPLOY APPLICATION
         // ============================================================
         stage('Deploy Application') {
             agent {
@@ -357,6 +357,13 @@ pipeline {
                     echo "=========================================="
                     echo "       START APPLICATION DEPLOYMENT"
                     echo "=========================================="
+
+                    if (!env.ARTIFACT_URL || !env.URL_REDEPLOY || !env.URL_PROGRESS || !env.DEPLOY_TOKEN || !env.WEBSITE_ID) {
+                        error(
+                            "Variabel deploy belum lengkap! Pastikan ARTIFACT_URL, URL_REDEPLOY, " +
+                            "URL_PROGRESS, DEPLOY_TOKEN, dan WEBSITE_ID sudah diisi pada konfigurasi job Jenkins."
+                        )
+                    }
 
                     echo "Artifact URL:"
                     echo "${env.ARTIFACT_URL}"
